@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News Banner Maker</title>
+<style>
+:root{color-scheme:light;--ink:#172033;--muted:#64748b;--line:#dce2eb;--accent:#b71c27;--bg:#f2f4f7}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 system-ui,"Noto Sans Devanagari",sans-serif;color:var(--ink)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px max(16px,calc((100% - 1180px)/2));background:#fff;border-bottom:1px solid var(--line)}h1{font-size:21px;margin:0;letter-spacing:-.5px}header span{font-weight:700;color:var(--accent);font-size:12px}main{max-width:1180px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:19px;box-shadow:0 3px 12px #12213a08}h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:21px 0 8px;border-top:1px solid var(--line);padding-top:13px}.field{display:block;margin-bottom:12px}.field span{display:block;font-weight:600;font-size:13px;margin-bottom:5px}input:not([type=color]):not([type=range]),select,textarea{display:block;width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}textarea{resize:vertical;min-height:72px}input[type=file]{font-size:12px!important}input[type=color]{width:100%;height:40px;border:1px solid var(--line);background:white;border-radius:8px;padding:4px}input[type=range]{width:100%;accent-color:var(--accent)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.buttons{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;font-weight:650;border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;padding:10px 14px;cursor:pointer}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #177ee9;outline-offset:2px}.preview{position:sticky;top:12px}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.preview-head h2{margin:0}.preview-head small{color:var(--muted)}.stage{background:#e5e9f0;border-radius:10px;min-height:240px;display:flex;justify-content:center;padding:12px;overflow:hidden}canvas{display:block;width:auto;max-width:100%;height:auto;max-height:74vh;object-fit:contain;background:white;box-shadow:0 6px 20px #15243b33}.note{font-size:12px;color:var(--muted);margin:12px 0 0}.actions{margin-top:14px}.status{min-height:20px;margin:6px 0 0;font-size:13px;color:#475569}footer{text-align:center;color:var(--muted);font-size:12px;padding:12px 16px 24px}details>summary{font-weight:650;cursor:pointer} @media(max-width:780px){main{grid-template-columns:1fr;gap:12px;margin:12px auto;padding:0 10px}.preview{position:static;grid-row:1}.panel{padding:13px}.stage{padding:8px;min-height:0}canvas{max-height:62vh}.preview-head small{font-size:11px}header{padding:12px 14px}}
+</style>
+</head>
+<body>
+<header><h1>News Banner Maker</h1><span>OPEN SOURCE</span></header>
+<main>
+<section class="panel" aria-label="Poster editor">
+<h2>पोस्टर एडिटर</h2>
+<div class="grid">
+<label class="field"><span>पोस्टर साइज़</span><select id="ratio"><option value="4:5">4:5 – पोस्ट</option><option value="9:16">9:16 – रील</option><option value="1:1">1:1 – स्क्वेयर</option><option value="16:9">16:9 – थंबनेल</option></select></label>
+<label class="field"><span>लेआउट</span><select id="layout"><option value="headline">हेडलाइन ऊपर</option><option value="photo">फोटो ऊपर</option><option value="split">फोटो और टेक्स्ट साथ</option></select></label>
+</div>
+<label class="field"><span>चैनल का नाम</span><input id="brand" value="BIG HARYANA NEWS" maxlength="60"></label>
+<div class="grid"><label class="field"><span>श्रेणी</span><select id="category"><option>बड़ी खबर</option><option>ब्रेकिंग न्यूज़</option><option>हरियाणा</option><option>खेल समाचार</option><option>राजनीति</option><option>स्थानीय खबर</option><option value="">कोई नहीं</option></select></label><label class="field"><span>तारीख (वैकल्पिक)</span><input type="date" id="date"></label></div>
+<label class="field"><span>हेडलाइन</span><textarea id="headline" maxlength="220">यहाँ अपनी खबर की हेडलाइन लिखें</textarea></label>
+<label class="field"><span>खबर का विवरण</span><textarea id="description" maxlength="700">अपनी खबर का संक्षिप्त विवरण यहाँ लिखें।</textarea></label>
+<label class="field"><span>फोटो 1</span><input id="photo1" type="file" accept="image/*"></label>
+<label class="field"><span>फोटो 2 (वैकल्पिक)</span><input id="photo2" type="file" accept="image/*"></label>
+<div class="buttons"><button id="clearPhotos" type="button">फोटो हटाएँ</button></div>
+<h3>डिज़ाइन</h3>
+<div class="triple"><label class="field"><span>ब्रांड रंग</span><input id="accent" type="color" value="#bd1829"></label><label class="field"><span>बैकग्राउंड</span><input id="background" type="color" value="#ffffff"></label><label class="field"><span>टेक्स्ट रंग</span><input id="foreground" type="color" value="#18212e"></label></div>
+<div class="grid"><label class="field"><span>टेक्स्ट अलाइन</span><select id="align"><option value="left">बाएँ</option><option value="center">बीच में</option><option value="right">दाएँ</option></select></label><label class="field"><span>फोटो फिट</span><select id="fit"><option value="cover">Fill / Crop</option><option value="contain">पूरा फोटो</option></select></label></div>
+<label class="field"><span>हेडलाइन साइज़ <output id="hsOut"></output></span><input type="range" id="hs" min="34" max="100" value="70"></label>
+<label class="field"><span>विवरण साइज़ <output id="dsOut"></output></span><input type="range" id="ds" min="24" max="64" value="40"></label>
+<label class="field"><span>फोटो की ऊँचाई <output id="psOut"></output></span><input type="range" id="ps" min="25" max="70" value="48"></label>
+<label class="field"><span>फोटो की स्थिति</span><input type="range" id="position" min="0" max="100" value="50"></label>
+<label class="field"><span>फूटर</span><input id="footer" value="@BigHaryanaNews" maxlength="90"></label>
+<label class="field"><input id="cta" type="checkbox"> पूरी खबर कमेंट बॉक्स में देखें</label>
+<div class="buttons"><button id="light">लाइट थीम</button><button id="dark">डार्क थीम</button><button id="reset">रीसेट</button></div>
+<p class="note">फोटो और खबर आपके ब्राउज़र में ही प्रोसेस होती हैं। किसी सर्वर पर अपलोड नहीं होतीं।</p>
+</section>
+<section class="panel preview" aria-label="Poster preview">
+<div class="preview-head"><h2>लाइव प्रीव्यू</h2><small id="dimensions">1080 × 1350 px</small></div>
+<div class="stage"><canvas id="poster" width="1080" height="1350" aria-label="तैयार समाचार पोस्टर"></canvas></div>
+<div class="buttons actions"><button class="primary" id="png">PNG डाउनलोड</button><button id="jpg">JPG डाउनलोड</button></div>
+<p id="status" class="status" aria-live="polite"></p>
+<p class="note">मोबाइल पर फोटो सेलेक्ट करें और नीचे दिए नियंत्रणों से डिज़ाइन बदलें। डाउनलोड असली रिज़ॉल्यूशन में होता है।</p>
+</section>
+</main><footer>News Banner Maker · Open-source browser tool · No account required</footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const canvas = $('poster'), ctx = canvas.getContext('2d');
+const font = 'system-ui, "Noto Sans Devanagari", "Mangal", sans-serif';
+const sizes = {'4:5':[1080,1350], '9:16':[1080,1920], '1:1':[1080,1080], '16:9':[1920,1080]};
+let photos=[null,null], photoTokens=[0,0], pending=false;
+const inputs=['ratio','layout','brand','category','date','headline','description','accent','background','foreground','align','fit','hs','ds','ps','position','footer','cta'];
+const val = id => $(id).value;
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,Math.max(0,w),Math.max(0,h));}
+function text(t,x,y,color,size,weight='600',alignment='left'){ctx.font=weight+' '+size+'px '+font;ctx.fillStyle=color;ctx.textAlign=alignment;ctx.textBaseline='top';ctx.fillText(t,x,y);}
+function chunks(s){if(typeof Intl!=='undefined'&&Intl.Segmenter)return Array.from(new Intl.Segmenter('hi',{granularity:'grapheme'}).segment(s),x=>x.segment);return Array.from(s);}
+function wrap(t,maxW,size,weight){
+ ctx.font=weight+' '+size+'px '+font;
+ let lines=[];
+ for(const paragraph of String(t||'').split(/\r?\n/)){
+  let line='';
+  for(const word of paragraph.trim().split(/\s+/).filter(Boolean)){
+   const next=line?line+' '+word:word;
+   if(ctx.measureText(next).width<=maxW){line=next;continue;}
+   if(line){lines.push(line);line='';}
+   if(ctx.measureText(word).width<=maxW){line=word;continue;}
+   for(const ch of chunks(word)){if(line&&ctx.measureText(line+ch).width>maxW){lines.push(line);line=ch;}else line+=ch;}
+  }
+  lines.push(line);
+ }
+ return lines;
+}
+function textBlock(t,x,y,w,h,maxSize,minSize,color,weight,align){
+ if(!t.trim()||w<=0||h<=0)return;
+ let size=Math.floor(maxSize), lines=[], lh;
+ while(size>=minSize){lines=wrap(t,w,size,weight);lh=size*1.37;if(lines.length*lh<=h)break;size--;}
+ size=Math.max(minSize,size);lines=wrap(t,w,size,weight);lh=size*1.37;
+ const maxLines=Math.max(0,Math.floor(h/lh));
+ if(lines.length>maxLines){lines=lines.slice(0,maxLines);if(lines.length){ctx.font=weight+' '+size+'px '+font;let s=lines[lines.length-1];let g=chunks(s);while(g.length&&ctx.measureText(g.join('')+'…').width>w)g.pop();lines[lines.length-1]=g.join('')+'…';}}
+ const tx=align==='center'?x+w/2:align==='right'?x+w:x;
+ lines.forEach((l,i)=>text(l,tx,y+i*lh,color,size,weight,align));
+}
+function imgBox(img,x,y,w,h){
+ rect(x,y,w,h,'#dbe2e9');
+ if(!img){text('PHOTO',x+w/2,y+h/2-16,'#758396',32,'700','center');return;}
+ const r=val('fit')==='cover'?Math.max(w/img.width,h/img.height):Math.min(w/img.width,h/img.height);
+ const iw=img.width*r,ih=img.height*r, p=Number(val('position'))/100;
+ ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(img,x+(w-iw)/2,y+(h-ih)*p,iw,ih);ctx.restore();
+}
+function photoArea(x,y,w,h){
+ if(photos[0]&&photos[1]){const gap=12;const a=(w-gap)/2;imgBox(photos[0],x,y,a,h);imgBox(photos[1],x+a+gap,y,a,h);}else imgBox(photos[0]||photos[1],x,y,w,h);
+}
+function render(){
+ pending=false;
+ const [W,H]=sizes[val('ratio')];canvas.width=W;canvas.height=H;
+ $('dimensions').textContent=W+' × '+H+' px';for(const id of ['hs','ds','ps'])$(id+'Out').textContent=val(id)+(id==='ps'?'%':'');
+ const s=Math.min(W,H)/1080,pad=Math.round(40*s), header=Math.round(110*s), foot=Math.round(76*s), accent=val('accent'), bg=val('background'), fg=val('foreground'), align=val('align'), layout=val('layout');
+ rect(0,0,W,H,bg);rect(0,0,W,header,accent);
+ const date=val('date')?val('date').split('-').reverse().join('/'):'';
+ const bw=W-pad*2-(date?230*s:0);
+ textBlock(val('brand'),pad,header*.18,bw,header*.72,52*s,20*s,'#fff','800','left');
+ if(date)text(date,W-pad,header*.34,'#fff',31*s,'600','right');
+ let y=header+pad*.75;
+ const category=val('category');if(category){const ch=54*s;rect(pad,y,Math.min(W-pad*2,350*s),ch,accent);textBlock(category,pad+13*s,y+7*s,320*s,ch-7*s,34*s,19*s,'#fff','700','left');y+=ch+pad*.5;}
+ const bottom=H-foot-pad*.5, avail=bottom-y;
+ let ctaH=$('cta').checked?52*s:0;
+ const bodyEnd=bottom-ctaH, bodyH=Math.max(10,bodyEnd-y);
+ const gap=20*s, headline=val('headline'), desc=val('description'), hs=Number(val('hs'))*s,ds=Number(val('ds'))*s;
+ if(layout==='split'){
+  const pw=(W-pad*2-gap)*.49;photoArea(pad,y,pw,bodyH);
+  const tx=pad+pw+gap, tw=W-pad-tx, hh=bodyH*(desc.trim()?.55:1)-gap;
+  textBlock(headline,tx,y,tw,hh,hs,20*s,fg,'800',align);
+  textBlock(desc,tx,y+hh+gap,tw,bodyH-hh-gap,ds,17*s,fg,'500',align);
+ }else{
+  const ph=Math.min(bodyH*.72,Math.max(bodyH*.23,bodyH*Number(val('ps'))/100));
+  const th=Math.max(10,bodyH-ph-gap*2), hh=th*(desc.trim()?.60:1);
+  if(layout==='photo'){photoArea(pad,y,W-pad*2,ph);y+=ph+gap;textBlock(headline,pad,y,W-pad*2,hh,hs,20*s,fg,'800',align);y+=hh+gap;}
+  else{textBlock(headline,pad,y,W-pad*2,hh,hs,20*s,fg,'800',align);y+=hh+gap;photoArea(pad,y,W-pad*2,ph);y+=ph+gap;}
+  textBlock(desc,pad,y,W-pad*2,Math.max(0,bodyEnd-y),ds,17*s,fg,'500',align);
+ }
+ if(ctaH){rect(pad,bodyEnd,W-pad*2,ctaH,accent);textBlock('पूरी खबर कमेंट बॉक्स में देखें',pad+8*s,bodyEnd+6*s,W-pad*2-16*s,ctaH-6*s,32*s,18*s,'#fff','700','center');}
+ rect(0,H-foot,W,foot,accent);textBlock(val('footer'),pad,H-foot+foot*.16,W-pad*2,foot*.78,33*s,17*s,'#fff','700','center');
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(render);}}
+function loadPhoto(index,file){const token=++photoTokens[index];if(!file){photos[index]=null;schedule();return;}const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{URL.revokeObjectURL(url);if(token!==photoTokens[index])return;photos[index]=img;$('status').textContent='फोटो जोड़ी गई।';schedule();};img.onerror=()=>{URL.revokeObjectURL(url);if(token===photoTokens[index])$('status').textContent='यह फोटो नहीं खुली। JPG या PNG चुनें।';};img.src=url;}
+inputs.forEach(id=>{$(id).addEventListener('input',schedule);$(id).addEventListener('change',schedule);});
+['photo1','photo2'].forEach((id,i)=>$(id).addEventListener('change',()=>loadPhoto(i,$(id).files[0])));
+$('clearPhotos').onclick=()=>{photos=[null,null];photoTokens=photoTokens.map(n=>n+1);$('photo1').value='';$('photo2').value='';schedule();};
+$('light').onclick=()=>{$('background').value='#ffffff';$('foreground').value='#18212e';schedule();};$('dark').onclick=()=>{$('background').value='#111827';$('foreground').value='#ffffff';schedule();};
+$('reset').onclick=()=>{inputs.forEach(id=>{const e=$(id);if(e.type==='checkbox')e.checked=e.defaultChecked;else if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=e.defaultValue;});$('clearPhotos').click();$('status').textContent='सेटिंग रीसेट हो गई।';schedule();};
+function download(type){render();canvas.toBlob(blob=>{if(!blob){$('status').textContent='डाउनलोड नहीं हुआ। दोबारा प्रयास करें।';return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='news-banner-'+val('ratio').replace(':','x')+'.'+(type==='image/png'?'png':'jpg');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);$('status').textContent='डाउनलोड तैयार है।';},type,.95);}
+$('png').onclick=()=>download('image/png');$('jpg').onclick=()=>download('image/jpeg');
+render();if(document.fonts)document.fonts.ready.then(schedule);
+</script>
+</body></html>
